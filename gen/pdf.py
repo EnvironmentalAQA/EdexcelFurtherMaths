@@ -55,7 +55,23 @@ for _st in ST.values():
 
 def para(s, style="body"):
     st = ST[style] if isinstance(style, str) else style
-    return Paragraph(markup.pdf(s, size=st.fontSize - 0.5), st)
+    m = markup.pdf(s, size=st.fontSize - 0.5)
+    # Tall inline maths (matrices, column vectors) rises above the first line's leading: give it room above.
+    rise = max([float(h) + float(v) for h, v in re.findall(r'height="([\d.]+)" valign="(-?[\d.]+)"', m)] or [0])
+    if rise > st.leading:
+        return PadPara(m, st, rise - st.leading + 2)
+    return Paragraph(m, st)
+
+
+class PadPara(Paragraph):
+    """A paragraph with extra space above its first line (table cells ignore spaceBefore)."""
+    def __init__(self, text, style, pad):
+        super().__init__(text, style)
+        self._pad = pad
+
+    def wrap(self, aw, ah):
+        w, h = super().wrap(aw, ah)
+        return w, h + self._pad
 
 
 # ----------------------------------------------------------------------------- furniture
@@ -286,7 +302,10 @@ class Doc(BaseDocTemplate):
 
 
 def cover(title, sub, minutes, total, paper=None):
-    hrs = f"{minutes // 60} hour{'s' if minutes >= 120 else ''}" + (f" {minutes % 60} minutes" if minutes % 60 else "")
+    if not minutes:                                   # topic papers: suggest Edexcel's rate of 1.2 minutes per mark
+        minutes = max(5, round(total * 1.2 / 5) * 5)
+    h, mi = divmod(minutes, 60)
+    hrs = " ".join(x for x in (f"{h} hour{'s' if h > 1 else ''}" if h else "", f"{mi} minutes" if mi else "") if x)
     out = [Spacer(1, 0.3 * cm), para("A Level", "h2"), para("Further Mathematics", "h1"), Spacer(1, 6), para(title, "h2"), Spacer(1, 4), para(sub),
            Spacer(1, 0.7 * cm)]
     boxes = Table([[para("<b>You must have:</b><br/>Mathematical Formulae and Statistical Tables (Green), calculator"),
