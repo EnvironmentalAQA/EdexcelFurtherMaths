@@ -29,3 +29,21 @@ Preview: the `edxfm-site` launch configuration (port 8799). Maths is typeset by 
 - `gen/builder_js.py` – the Build-a-paper page and its in-browser PDF export.
 
 Real Pearson papers, mark schemes and reports are © Pearson Education Ltd and linked for private revision; everything else is original.
+
+## Old-specification papers
+
+Questions from the Edexcel GCE Further Mathematics (FP1-FP3, M1-M3, S2-S3, D1-D2) papers that still test the current specification sit beside the current ones:
+on the topic pages, in an "Older specification papers" section of past.html with one page per paper in `site/old/`,
+and in the paper builder (its old-specification select: current papers first, old ones fill gaps, by default).
+The old PDFs are linked at their source, not copied.
+
+```
+python tools/fetch_legacy.py              # download the old papers + mark schemes listed in bank/legacy_spec.py (official-papers/legacy/)
+python tools/legacy.py                    # split them into questions -> data/legacy_raw.json
+python tools/legacy.py --crops --pdfdata  # question / mark-scheme crops + print data
+python build.py                           # gen/legacy.py matches each question to the current topics
+```
+
+`bank/legacy_spec.py` holds the sources, OFFSPEC patterns (content no longer on the specification, always left out)
+and keyword tweaks; a question is kept only when most of its marks match a current topic. Papers whose marks do not
+add up, or whose mark scheme cannot be matched, are skipped.
