@@ -1,6 +1,6 @@
 """Build the whole site.
 
-    python build.py                 # everything (6 mock papers for each Core Pure paper, 3 for each option, by default)
+    python build.py                 # everything (8 mock papers for each Core Pure paper, 4 for each option, by default)
     python build.py --no-pdf        # HTML only (fast)
     python build.py --mocks 20      # more mock papers
 
@@ -152,8 +152,8 @@ PAPER_NUM = {"1": [1], "2": [2], **{c: [int(c[0])] for c in OPTION_NAME}}
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-pdf", action="store_true")
-    ap.add_argument("--mocks", type=int, default=6)
-    ap.add_argument("--option-mocks", type=int, default=3)
+    ap.add_argument("--mocks", type=int, default=8)
+    ap.add_argument("--option-mocks", type=int, default=4)
     args = ap.parse_args()
 
     qs, ms, notes, formulae = load_bank()
