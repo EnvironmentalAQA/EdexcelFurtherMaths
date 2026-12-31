@@ -11,6 +11,7 @@ BOARD = "Edexcel"
 SPEC = "9FM0"
 OLD_SPEC = "Edexcel GCE Further Mathematics (modular, to 2018)"
 LAYOUT = "edexcel"
+MS_TABLE = True         # mark schemes are "Question number | Scheme | Marks" tables after pages of general guidance
 SOURCES = [("pmtdir", f"a-level-maths-papers/{u.lower()}-edexcel", [(rf"/A-level/{u}/Papers-Edexcel/", u)])
            for u in ("FP1", "FP2", "FP3", "S2", "S3", "M1", "M2", "M3", "D1", "D2")]
 UNITS = {
