@@ -9,7 +9,7 @@ QUESTIONS = [
         P(r"Find the exact area enclosed by the curve.", 3,
           [r"M1: $\frac{1}{2}\int_0^{2\pi} (2+2\cos\theta)^2 \, d\theta$", r"M1: Uses $\cos^2\theta=\frac{1}{2}(1+\cos 2\theta)$ and integrates", r"A1: $6\pi$"], d=3),
         P(r"Find the polar coordinates of the points on the curve where the tangent is parallel to the initial line (other than the pole).", 3,
-          [r"M1: $y=r\sin\theta=2\sin\theta+\sin 2\theta$ and differentiates", r"M1: $2\cos^2\theta+\cos\theta-1=0$", r"A1: $\left(3, \frac{\pi}{3}\right)$ and $\left(3, -\frac{\pi}{3}\right)$"], d=4),
+          [r"M1: $y=r\sin\theta=2\sin\theta+\sin 2\theta$ and differentiates", r"M1: $2\cos^2\theta+\cos\theta-1=0$", r"A1: $\left(3, \frac{\pi}{3}\right)$ and $\left(3, \frac{5\pi}{3}\right)$"], d=4),
     ]),
     Q("POL-02", "polar", title="A circle in polar form", calc=False, parts=[
         P(r"Find a Cartesian equation of the curve $r=4\sin\theta$ and describe the curve.", 2, [r"M1: $r^2=4r\sin\theta$ so $x^2+y^2=4y$", r"A1: Circle, centre $(0, 2)$, radius 2"], d=2),
