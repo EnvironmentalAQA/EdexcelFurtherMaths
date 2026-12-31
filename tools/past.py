@@ -468,7 +468,7 @@ def main():
                         mregs = mregs[:4]
                     if crops:
                         item["ms_img"] = f"{item['id']}-ms.png"
-                        item["ms_size"] = render(msdoc, mregs, os.path.join(IMG, item["ms_img"]), x0=28, x1=msdoc[0].rect.width - 22, zoom=1.3, blank=False)
+                        item["ms_size"] = render(msdoc, mregs, os.path.join(IMG, item["ms_img"]), x0=28, x1=max(msdoc[g[0]].rect.width for g in mregs or [(0,)]) - 22, zoom=1.3, blank=False)
                     if pdfdata:
                         pms = print_regions_ms(msdoc, mregs, q["q"])
             if pq:
